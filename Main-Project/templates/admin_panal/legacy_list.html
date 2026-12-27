@@ -1,0 +1,6 @@
+{% load static %}{% include 'web/header.html' %}
+<main class="container section">
+  <div class="section-head"><div><div class="eyebrow">Manage Web</div><h1>{{ label }}</h1><p>Edit the original website content without changing its layout.</p></div><a class="btn btn-primary" href="{% url 'admin_panel:legacy_new' model_key %}">+ Add record</a></div>
+  <div class="panel glass table-wrap"><table class="dtable"><thead><tr><th>ID</th><th>Content</th><th>Actions</th></tr></thead><tbody>{% for row in rows %}<tr><td class="mono">{{ row.object.id }}</td><td>{% for name,value in row.cells %}<div><span class="meta">{{ name|title }}:</span> {{ value }}</div>{% endfor %}</td><td><a class="btn btn-ghost btn-sm" href="{% url 'admin_panel:legacy_edit' model_key row.object.id %}">Edit</a><form method="post" action="{% url 'admin_panel:legacy_delete' model_key row.object.id %}" style="display:inline">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">Delete</button></form></td></tr>{% empty %}<tr><td colspan="3" class="empty-state">No records yet.</td></tr>{% endfor %}</tbody></table></div>
+</main>
+{% include 'web/footer.html' %}

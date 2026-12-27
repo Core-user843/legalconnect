@@ -1,0 +1,24 @@
+{% load static %}{% include 'web/header.html' %}
+<div class="view active" id="view-browse">
+  <div class="browse-head"><div class="container"><div class="eyebrow">Find a lawyer</div><h1 style="font-size:32px;">2,400+ verified advocates across India</h1></div></div>
+  <div class="container">
+    <form class="search-panel glass-strong gold-edge" method="get" action="{% url 'web:browse' %}">
+      <div class="sp-label">Search the marketplace</div>
+      <div class="search-row"><input name="q" value="{{ query }}" placeholder="e.g. Property dispute, GST notice, divorce"><select name="specialization"><option value="">All specializations</option>{% for item in specialization_choices %}<option value="{{ item }}" {% if specialization == item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select><input name="city" value="{{ city }}" placeholder="All cities"></div>
+      <button class="btn btn-primary" type="submit">Search verified lawyers</button>
+    </form>
+    <div class="browse-layout">
+      <aside class="filter-box glass"><div class="filter-group"><h5>Specialization</h5>{% for item in specialization_choices %}<a class="filter-opt" href="?specialization={{ item|urlencode }}">{{ item }}</a>{% endfor %}</div><div class="filter-group"><h5>Only show</h5><span class="filter-opt">✓ Bar verified</span></div></aside>
+      <div><div class="results-bar"><div class="results-count"><b>{{ lawyers|length }}</b> lawyers found</div><span class="meta">Approved profiles only</span></div><div class="browse-lawyer-grid" id="browse-grid" data-server-rendered="true">
+        {% for lawyer in lawyers %}
+        <div class="lawyer-card glass" onclick="window.location.href='{% url 'web:lawyer_profile' lawyer.id %}'">
+          <div class="lc-top"><div class="lc-avatar">{{ lawyer.initials }}</div><div><div class="lc-name">{{ lawyer.display_name }}</div><div class="lc-spec">{{ lawyer.specialization }} · {{ lawyer.city }}</div><div class="lc-rating">★ {{ lawyer.rating }}</div></div></div>
+          <div class="lc-body"><span class="badge-verified"><span class="vi">✓</span> Bar verified</span><div class="lc-tags"><span class="lc-tag">{{ lawyer.experience_years }} yrs exp</span></div></div>
+          <div class="lc-foot"><div class="lc-fee">₹{{ lawyer.fee_from|floatformat:0 }}<span>per session</span></div><a class="btn btn-ghost btn-sm" href="{% url 'web:lawyer_profile' lawyer.id %}" onclick="event.stopPropagation()">View profile</a></div>
+        </div>
+        {% empty %}<div class="empty-state">No approved lawyers match these filters.</div>{% endfor %}
+      </div></div>
+    </div>
+  </div>
+</div>
+{% include 'web/footer.html' %}

@@ -1,0 +1,6 @@
+{% load static %}{% include 'web/header.html' %}
+<main class="container section">
+  <div class="section-head"><div><div class="eyebrow">Manage Web</div><h1>{% if object.pk %}Edit{% else %}Add{% endif %} {{ label }}</h1></div><a class="btn btn-ghost" href="{% url 'admin_panel:legacy_list' model_key %}">Back to list</a></div>
+  <form class="panel glass" method="post">{% csrf_token %}{% for field in fields %}<div class="field"><label for="id_{{ field.name }}">{{ field.label|title }}</label><textarea id="id_{{ field.name }}" name="{{ field.name }}" rows="3">{{ field.value }}</textarea></div>{% endfor %}<button class="btn btn-primary" type="submit">Save changes</button></form>
+</main>
+{% include 'web/footer.html' %}

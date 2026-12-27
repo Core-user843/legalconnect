@@ -1,0 +1,35 @@
+   <div class="auth-register-box">
+          <h1>TEAM EDIT</h1>
+          <form action="/admin37/profile_edit_save/" method="POST" >
+            {% csrf_token %}
+
+
+            <label>Initail of Name : </label></br>
+            <input type="text" name="p_init" class="form-control mb-2"/><br></br>
+
+
+            <label>Lawyer's Name : </label></br>
+            <input type="text" name="p_name" class="form-control mb-2"/><br></br>
+
+            <label>Specialization : </label></br>
+            <input type="text" name="p_type" class="form-control mb-2"/><br></br>
+
+            <label>Location : </label></br>
+            <input type="text" name="p_locat" class="form-control mb-2"/><br></br>
+
+            <label>Experience : </label></br>
+            <input type="text" name="p_exp" class="form-control mb-2"/><br></br>
+
+            <label>Ratings : </label></br>
+            <input type="text" name="p_rate" class="form-control mb-2"/><br></br>
+
+
+            <button class="btn btn-primary">Save</button>
+
+            <button class="btn btn-primary"><a href="/admin37/">Return</a></button>
+
+          </form>
+
+        </div>
+
+

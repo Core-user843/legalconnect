@@ -1,0 +1,29 @@
+   <div class="auth-register-box">
+          <h1>Verification Data</h1>
+          <form action="/admin37/veri_edit_save/" method="POST" >
+            {% csrf_token %}
+
+
+            <label>No of Lawyers Verified : </label></br>
+            <input type="text" name="no_law" class="form-control mb-2"/><br></br>
+
+
+            <label>No of Booked Counsultations : </label></br>
+            <input type="text" name="no_coun" class="form-control mb-2"/><br></br>
+
+            <label>No of Specilizations : </label></br>
+            <input type="text" name="no_spec" class="form-control mb-2"/><br></br>
+
+            <label>No of Satisfied CLients : </label></br>
+            <input type="text" name="no_satis" class="form-control mb-2"/><br></br>
+
+
+            <button class="btn btn-primary">Save</button>
+
+            <button class="btn btn-primary"><a href="/admin37/">Return</a></button>
+
+          </form>
+
+        </div>
+
+

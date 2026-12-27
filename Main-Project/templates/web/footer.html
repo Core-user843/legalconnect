@@ -1,0 +1,16 @@
+{% load static %}
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col"><div class="brand" style="margin-bottom:14px;"><svg class="logo-mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="url(#lgf1)" stroke-width="1.2" opacity="0.5"/><path d="M20 8v24M13 13h14M13 13l-4.2 8.2a4.2 4.2 0 008.4 0L13 13zM27 13l-4.2 8.2a4.2 4.2 0 008.4 0L27 13zM15 32h10" stroke="url(#lgf2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lgf1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#EBD9AC"/><stop offset="1" stop-color="#A67F3E"/></linearGradient><linearGradient id="lgf2" x1="8" y1="8" x2="32" y2="32"><stop stop-color="#EBD9AC"/><stop offset="1" stop-color="#A67F3E"/></linearGradient></defs></svg>LegalConnect</div><p style="font-size:13px; color:var(--text-secondary); max-width:260px;">India's verified marketplace for legal consultation — connecting clients with Bar-registered advocates since 2024.</p></div>
+      <div class="foot-col"><h5>For clients</h5><a href="{% url 'web:browse' %}">Find a lawyer</a><a href="{% url 'web:docs' %}">Legal library</a><a href="#">Pricing</a><a href="#">Help center</a></div>
+      <div class="foot-col"><h5>For lawyers</h5><a href="{% url 'accounts:register' %}">Join as a lawyer</a><a href="{% url 'lawyer:dashboard' %}">Lawyer dashboard</a><a href="#">Verification process</a><a href="#">Earnings &amp; payouts</a></div>
+      <div class="foot-col"><h5>Company</h5><a href="{% url 'web:about' %}">About us</a><a href="{% url 'web:docs' %}">Legal blog</a><a href="#">Terms of service</a><a href="#">Privacy policy</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 LegalConnect. All rights reserved.</span><span>Bar Council verification does not constitute legal endorsement by LegalConnect.</span></div>
+  </div>
+</footer>
+<script src="{% static 'web/script.js' %}"></script>
+<script src="{% static 'web/marketplace.js' %}"></script>
+</body>
+</html>

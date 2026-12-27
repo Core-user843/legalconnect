@@ -1,0 +1,25 @@
+   <div class="auth-register-box">
+          <h1>TEAM EDIT</h1>
+          <form action="/admin37/lib_edit_save/" method="POST" >
+            {% csrf_token %}
+
+
+            <label>Title : </label></br>
+            <input type="text" name="l_tit" class="form-control mb-2"/><br></br>
+
+            <label>Description : </label></br>
+            <input type="text" name="l_desc" class="form-control mb-2"/><br></br>
+
+            <label>Highlights : </label></br>
+            <input type="text" name="l_high" class="form-control mb-2"/><br></br>            
+
+
+            <button class="btn btn-primary">Save</button>
+
+            <button class="btn btn-primary"><a href="/admin37/">Return</a></button>
+
+          </form>
+
+        </div>
+
+

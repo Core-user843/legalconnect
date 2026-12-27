@@ -1,0 +1,32 @@
+{%include 'admin_panal/head-code.html'%}
+      <!-- partial -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+        <div class="row">
+          <h1>List Badge</h1>
+
+          <table class="table" border="2" width="100%">
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Highlights </th>
+                <th>Status</th>
+
+            </tr>
+
+            {% for i in data %}
+            <tr>
+                <td>{{i.l_tit}}</td>
+                <td>{{i.l_desc}}</td>
+                <td>{{i.l_high}}</td>
+
+                <td>
+                    <a href="/admin37/skill_delete/{{i.id}}"><button class="btn btn-danger">Delete</button></a>
+                    <a href="/admin37/skill_edit/{{i.id}}"><button class="btn btn-warning">Edit</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+          </table>
+
+        </div>
+        </div>

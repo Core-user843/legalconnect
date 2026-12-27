@@ -1,0 +1,26 @@
+   <div class="auth-register-box">
+          <h1>Client Stories Edit</h1>
+          <form action="/admin37/client_edit_save/" method="POST" >
+            {% csrf_token %}
+
+
+            <label>Client's Description : </label></br>
+            <input type="text" name="desc" class="form-control mb-2"/><br></br>
+
+
+            <label>Client's Name : </label></br>
+            <input type="text" name="cl_name" class="form-control mb-2"/><br></br>
+
+            <label>Client's Location : </label></br>
+            <input type="text" name="cl_locat" class="form-control mb-2"/><br></br>
+
+
+            <button class="btn btn-primary">Save</button>
+
+            <button class="btn btn-primary"><a href="/admin37/">Return</a></button>
+
+          </form>
+
+        </div>
+
+

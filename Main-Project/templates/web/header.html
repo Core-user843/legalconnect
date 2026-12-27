@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LegalConnect{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'web/style1.css' %}">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="{% url 'web:home' %}"><svg class="logo-mark" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="url(#lg1)" stroke-width="1.2" opacity="0.5"/><path d="M20 8v24M13 13h14M13 13l-4.2 8.2a4.2 4.2 0 008.4 0L13 13zM27 13l-4.2 8.2a4.2 4.2 0 008.4 0L27 13zM15 32h10" stroke="url(#lg2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#EBD9AC"/><stop offset="1" stop-color="#A67F3E"/></linearGradient><linearGradient id="lg2" x1="8" y1="8" x2="32" y2="32"><stop stop-color="#EBD9AC"/><stop offset="1" stop-color="#A67F3E"/></linearGradient></defs></svg>LegalConnect</a>
+  <nav class="tabnav">
+    <a class="tab-btn{% if active == 'home' %} active{% endif %}" href="{% url 'web:home' %}">Home</a>
+    <a class="tab-btn{% if active == 'browse' %} active{% endif %}" href="{% url 'web:browse' %}">Find a lawyer</a>
+    <a class="tab-btn{% if active == 'about' %} active{% endif %}" href="{% url 'web:about' %}">About LegalConnect</a>
+    <a class="tab-btn{% if active == 'profile' %} active{% endif %}" href="{% url 'web:profile' %}">Lawyer profile</a>
+    <a class="tab-btn{% if active == 'docs' %} active{% endif %}" href="{% url 'web:docs' %}">Legal library</a>
+  </nav>
+  <div class="topbar-actions">
+      {% if request.user.is_authenticated %}
+        {% if request.user.is_staff %}<a class="btn btn-ghost btn-sm" href="{% url 'admin_panel:home' %}">Admin area</a>
+        {% elif request.user.profile.role == 'client' %}<a class="btn btn-ghost btn-sm" href="{% url 'client:dashboard' %}">Client area</a>
+      {% elif request.user.profile.role == 'lawyer' %}<a class="btn btn-ghost btn-sm" href="{% url 'lawyer:dashboard' %}">Lawyer area</a>{% endif %}
+      <a class="btn btn-primary btn-sm" href="{% url 'accounts:logout' %}">Log out</a>
+    {% else %}
+      <a class="btn btn-ghost btn-sm" href="{% url 'accounts:login' %}">Log in</a>
+      <a class="btn btn-primary btn-sm" href="{% url 'accounts:register' %}">Join LegalConnect</a>
+    {% endif %}
+  </div>
+ </div></header>
+<div class="wrap">{% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}</div>

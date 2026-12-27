@@ -1,0 +1,28 @@
+   <div class="auth-register-box">
+          <h1>Edit About Page</h1>
+          <form action="/admin37/about_edit_save/" method="POST" >
+            {% csrf_token %}
+
+
+            <label>Years Of Establishment : </label></br>
+            <input type="text" name="yr_es" class="form-control mb-2"/><br></br>
+
+
+            <label>No. Cities Covered : </label></br>
+            <input type="text" name="no_city" class="form-control mb-2"/><br></br>
+
+            <label>No. of Lawyers : </label></br>
+            <input type="text" name="no_law" class="form-control mb-2"/><br></br>
+
+            <label>No. Client's Satisfied: </label></br>
+            <input type="text" name="no_clst" class="form-control mb-2"/><br></br>
+
+            <button class="btn btn-primary">Save</button>
+
+            <button class="btn btn-primary"><a href="/admin37/">Return</a></button>
+
+          </form>
+
+        </div>
+
+

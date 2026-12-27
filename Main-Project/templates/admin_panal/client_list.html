@@ -1,0 +1,31 @@
+{%include 'admin_panal/head-code.html'%}
+      <!-- partial -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+        <div class="row">
+          <h1>Client Stories List</h1>
+
+          <table class="table" border="2" width="100%">
+            <tr>
+                <th>Description of Clients</th>
+                <th>Name of Clients</th>
+                <th>Location of Clients</th>
+                <th>Status</th>
+
+            </tr>
+
+            {% for i in data %}
+            <tr>
+                <td>{{i.desc}}</td>
+                <td>{{i.cl_name}}</td>
+                <td>{{i.cl_locat}}</td>
+                <td>
+                    <a href="/admin37/skill_delete/{{i.id}}"><button class="btn btn-danger">Delete</button></a>
+                    <a href="/admin37/skill_edit/{{i.id}}"><button class="btn btn-warning">Edit</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+          </table>
+
+        </div>
+        </div>

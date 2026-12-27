@@ -1,0 +1,32 @@
+   <div class="auth-register-box">
+          <h1>TEAM EDIT</h1>
+          <form action="/admin37/team_edit_save/" method="POST" >
+            {% csrf_token %}
+
+
+            <label>Name of Member : </label></br>
+            <input type="text" name="t_name" class="form-control mb-2"/><br></br>
+
+
+            <label>Designation : </label></br>
+            <input type="text" name="t_pos" class="form-control mb-2"/><br></br>
+
+            <label>Description : </label></br>
+            <input type="text" name="t_desc" class="form-control mb-2"/><br></br>
+
+            <label>Degree : </label></br>
+            <input type="text" name="t_degree" class="form-control mb-2"/><br></br>
+
+            <label>Location : </label></br>
+            <input type="text" name="t_locat" class="form-control mb-2"/><br></br>
+
+
+            <button class="btn btn-primary">Save</button>
+
+            <button class="btn btn-primary"><a href="/admin37/">Return</a></button>
+
+          </form>
+
+        </div>
+
+

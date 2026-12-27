@@ -1,0 +1,35 @@
+{%include 'admin_panal/head-code.html'%}
+      <!-- partial -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+        <div class="row">
+          <h1>Team List</h1>
+
+          <table class="table" border="2" width="100%">
+            <tr>
+                <th>Name of Team-Member</th>
+                <th>Designation</th>
+                <th>Description </th>
+                <th>Degree</th>
+                <th>Location</th>
+                <th>Status</th>
+
+            </tr>
+
+            {% for i in data %}
+            <tr>
+                <td>{{i.t_name}}</td>
+                <td>{{i.t_pos}}</td>
+                <td>{{i.t_desc}}</td>
+                <td>{{i.t_degree}}</td>
+                <td>{{i.t_locat}}</td>
+                <td>
+                    <a href="/admin37/skill_delete/{{i.id}}"><button class="btn btn-danger">Delete</button></a>
+                    <a href="/admin37/skill_edit/{{i.id}}"><button class="btn btn-warning">Edit</button></a>
+                </td>
+            </tr>
+            {% endfor %}
+          </table>
+
+        </div>
+        </div>

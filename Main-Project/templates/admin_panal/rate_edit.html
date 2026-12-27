@@ -1,0 +1,32 @@
+   <div class="auth-register-box">
+          <h1>Edit Home Badge</h1>
+          <form action="/admin37/rate_edit_save/" method="POST" >
+            {% csrf_token %}
+
+
+            <label>Lawyer's Name : </label></br>
+            <input type="text" name="law_name" class="form-control mb-2"/><br></br>
+
+
+            <label>Type of specilization : </label></br>
+            <input type="text" name="l_type" class="form-control mb-2"/><br></br>
+
+            <label>Location : </label></br>
+            <input type="text" name="locat" class="form-control mb-2"/><br></br>
+
+            <label>Language : </label></br>
+            <input type="text" name="lang" class="form-control mb-2"/><br></br>
+
+
+            <label>Fees per Session : </label></br>
+            <input type="text" name="fee2" class="form-control mb-2"/><br></br>
+
+            <button class="btn btn-primary">Save</button>
+
+            <button class="btn btn-primary"><a href="/admin37/">Return</a></button>
+
+          </form>
+
+        </div>
+
+

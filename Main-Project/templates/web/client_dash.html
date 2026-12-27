@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegalConnect — Client Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#050B18; --bg-1:#081228; --bg-2:#0B1830;
+  --navy:#0E1E3F; --navy-light:#16295A;
+  --gold:#D4AF6A; --gold-light:#EBD9AC; --gold-dark:#A67F3E;
+  --glass-bg:rgba(255,255,255,0.055); --glass-bg-strong:rgba(255,255,255,0.09);
+  --glass-border:rgba(255,255,255,0.12); --glass-border-strong:rgba(212,175,106,0.4);
+  --text-primary:#EEF1F8; --text-secondary:#9FB0CC; --text-muted:#6B7A98;
+  --rule:rgba(255,255,255,0.10);
+  --red:#E38178; --green:#6FCF9E;
+  --shadow-card:0 10px 40px -12px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+  --radius-card:16px; --radius-sm:9px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Public Sans', sans-serif; background:var(--bg-0); color:var(--text-primary); line-height:1.55; -webkit-font-smoothing:antialiased; min-height:100vh; position:relative;}
+h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:500; color:var(--text-primary); line-height:1.15; letter-spacing:-0.01em;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+.mono{font-family:'IBM Plex Mono', monospace;}
+::selection{background:var(--gold); color:#1A1305;}
+:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+.orb-field{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
+.orb{position:absolute; border-radius:50%; filter:blur(90px); opacity:0.3; animation:drift 28s ease-in-out infinite;}
+.orb-1{width:520px; height:520px; background:radial-gradient(circle, var(--gold-dark), transparent 70%); top:-160px; left:-120px;}
+.orb-2{width:460px; height:460px; background:radial-gradient(circle, #2C4B9E, transparent 70%); top:30%; right:-160px; animation-delay:-8s;}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-20px) scale(1.06);}}
+
+.glass{background:var(--glass-bg); backdrop-filter:blur(22px) saturate(140%); -webkit-backdrop-filter:blur(22px) saturate(140%); border:1px solid var(--glass-border); box-shadow:var(--shadow-card);}
+.glass-strong{background:var(--glass-bg-strong); backdrop-filter:blur(28px) saturate(150%); -webkit-backdrop-filter:blur(28px) saturate(150%); border:1px solid var(--glass-border); box-shadow:var(--shadow-card);}
+.gold-edge{position:relative; overflow:hidden;}
+.gold-edge::before{content:''; position:absolute; inset:0; padding:1px; border-radius:inherit; background:linear-gradient(135deg, rgba(212,175,106,0.55), transparent 40%, transparent 60%, rgba(212,175,106,0.35)); -webkit-mask-composite:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;}
+
+.topbar{position:sticky; top:0; z-index:100; background:rgba(5,11,24,0.6); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border-bottom:1px solid var(--rule);}
+.topbar-inner{max-width:1360px; margin:0 auto; padding:0 28px; display:flex; align-items:center; justify-content:space-between; height:70px;}
+.brand{display:flex; align-items:center; gap:11px; font-family:'Fraunces',serif; font-size:20px; font-weight:600;}
+.logo-mark{width:30px; height:30px; flex-shrink:0; filter:drop-shadow(0 0 8px rgba(212,175,106,0.35));}
+.topbar-actions{display:flex; align-items:center; gap:10px;}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius:9px; font-size:13.5px; font-weight:600; border:1px solid transparent; transition:transform .15s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease); white-space:nowrap;}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-dark)); color:#221803; font-weight:700;}
+.btn-primary:hover{box-shadow:0 8px 22px -6px rgba(212,175,106,0.6); transform:translateY(-1px);}
+.btn-ghost{background:rgba(255,255,255,0.04); color:var(--text-primary); border-color:var(--glass-border); backdrop-filter:blur(10px);}
+.btn-ghost:hover{background:rgba(255,255,255,0.09); border-color:rgba(212,175,106,0.4);}
+.btn-sm{padding:7px 13px; font-size:12.5px;}
+.btn-block{width:100%;}
+.btn-danger{background:rgba(227,129,120,0.12); color:var(--red); border-color:rgba(227,129,120,0.3);}
+.btn-danger:hover{background:rgba(227,129,120,0.2);}
+
+.dash-shell{display:grid; grid-template-columns:240px 1fr; min-height:calc(100vh - 70px); max-width:1360px; margin:0 auto; position:relative; z-index:1;}
+.dash-side{padding:28px 18px; border-right:1px solid var(--rule);}
+.dash-side .dwho{padding:0 10px 20px; margin-bottom:16px; border-bottom:1px solid var(--rule);}
+.dash-side .dwho .dname{color:var(--text-primary); font-weight:600; font-size:14.5px;}
+.dash-side .dwho .drole{font-size:12px; color:var(--gold-light); text-transform:uppercase; letter-spacing:0.04em; margin-top:2px;}
+.dnav-item{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:8px; font-size:13.5px; margin-bottom:2px; transition:background .2s; color:var(--text-secondary); border:none; background:transparent; width:100%; text-align:left;}
+.dnav-item:hover{background:rgba(255,255,255,0.05);}
+.dnav-item.active{background:rgba(212,175,106,0.14); color:var(--gold-light); font-weight:600;}
+.dnav-item .di{width:16px; text-align:center; opacity:0.85;}
+.dash-main{padding:36px 40px;}
+.dash-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; gap:16px; flex-wrap:wrap;}
+.dash-head h2{font-size:26px;}
+.dash-head p{color:var(--text-secondary); font-size:13.5px; margin-top:4px;}
+.metric-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:32px;}
+.metric-card{border-radius:var(--radius-card); padding:18px 20px; transition:transform .25s var(--ease);}
+.metric-card:hover{transform:translateY(-3px);}
+.metric-label{font-size:12px; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.03em; margin-bottom:8px;}
+.metric-value{font-family:'Fraunces',serif; font-size:28px; font-weight:500;}
+.metric-delta{font-size:12px; color:var(--green); margin-top:6px; font-weight:600;}
+.metric-delta.muted{color:var(--text-secondary);}
+
+.panel{border-radius:var(--radius-card); padding:22px; margin-bottom:20px;}
+.panel-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; flex-wrap:wrap;}
+.panel-head h4{font-size:16px;}
+.dtable{width:100%; border-collapse:collapse; font-size:13.5px;}
+.dtable th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.03em; color:var(--text-secondary); font-weight:600; padding:0 10px 10px; border-bottom:1px solid var(--rule);}
+.dtable td{padding:13px 10px; border-bottom:1px solid var(--rule); vertical-align:middle; color:var(--text-primary);}
+.dtable tr:last-child td{border-bottom:none;}
+.dtable tbody tr:hover{background:rgba(255,255,255,0.03);}
+.pill{display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600;}
+.pill-green{background:rgba(111,207,158,0.15); color:var(--green);}
+.pill-amber{background:rgba(212,175,106,0.15); color:var(--gold-light);}
+.pill-red{background:rgba(227,129,120,0.15); color:var(--red);}
+.pill-gray{background:rgba(255,255,255,0.06); color:var(--text-secondary);}
+.row-actions{display:flex; gap:6px;}
+.icon-btn{width:30px; height:30px; border-radius:7px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center; font-size:13px; transition:all .2s; color:var(--text-primary);}
+.icon-btn:hover{border-color:var(--gold); color:var(--gold-light);}
+.tname{display:flex; align-items:center; gap:10px;}
+.tavatar{width:30px; height:30px; border-radius:50%; background:rgba(212,175,106,0.12); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--gold-light); flex-shrink:0;}
+
+.two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:20px;}
+.favlist{display:flex; flex-direction:column; gap:10px;}
+.fav-row{display:flex; align-items:center; gap:12px; padding:10px; border:1px solid var(--glass-border); border-radius:10px; transition:border-color .2s;}
+.fav-row:hover{border-color:rgba(212,175,106,0.4);}
+.fav-row .fname{font-size:13.5px; font-weight:600;}
+.fav-row .fspec{font-size:11.5px; color:var(--text-secondary);}
+.empty-state{padding:36px 20px; text-align:center; color:var(--text-secondary); font-size:13.5px;}
+.empty-state .ei{font-size:26px; margin-bottom:10px; opacity:0.6;}
+
+.tabs-row{display:flex; gap:4px; border-bottom:1px solid var(--rule); margin-bottom:20px;}
+.tabs-row button{padding:9px 14px; font-size:13px; font-weight:600; color:var(--text-secondary); border-bottom:2px solid transparent; margin-bottom:-1px; background:transparent; border-radius:0;}
+.tabs-row button.active{color:var(--gold-light); border-color:var(--gold);}
+
+.fav-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+.fav-card{border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px;}
+.fav-card-top{display:flex; gap:12px; align-items:center;}
+.fav-avatar{width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg, var(--navy-light), var(--navy)); color:var(--gold-light); font-family:'Fraunces',serif; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--glass-border);}
+.fav-card-actions{display:flex; gap:8px;}
+
+.doc-row-list{display:flex; flex-direction:column; gap:10px;}
+.field{margin-bottom:14px;}
+.field label{font-size:12.5px; font-weight:600; color:var(--text-primary); display:block; margin-bottom:6px;}
+.field input, .field select, .field textarea{width:100%; height:42px; border-radius:8px; border:1px solid var(--glass-border); padding:0 12px; font-size:14px; font-family:inherit; background:rgba(255,255,255,0.05); color:var(--text-primary);}
+.field select option{background:#0B1830;}
+.field textarea{height:80px; padding:10px 12px; resize:vertical;}
+.field input::placeholder, .field textarea::placeholder{color:var(--text-muted);}
+.field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold); outline:none;}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.star-picker{display:flex; gap:6px; font-size:22px;}
+.star-picker span{cursor:pointer; color:var(--glass-border);}
+.star-picker span.on{color:var(--gold);}
+
+.modal-overlay{position:fixed; inset:0; background:rgba(3,7,16,0.65); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; z-index:1000; padding:20px;}
+.modal-overlay.active{display:flex; animation:overlayIn .25s ease;}
+@keyframes overlayIn{from{opacity:0;} to{opacity:1;}}
+.modal-box{border-radius:20px; width:100%; max-width:460px; padding:32px; animation:modalIn .35s var(--ease); position:relative; max-height:88vh; overflow-y:auto;}
+@keyframes modalIn{from{opacity:0; transform:translateY(20px) scale(0.97);} to{opacity:1; transform:translateY(0) scale(1);}}
+.modal-close{position:absolute; top:16px; right:16px; width:30px; height:30px; border-radius:50%; border:1px solid var(--glass-border); background:transparent; display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--text-secondary);}
+.modal-close:hover{background:rgba(255,255,255,0.06);}
+.modal-box h3{font-size:22px; margin-bottom:6px;}
+.modal-box .sub{font-size:13.5px; color:var(--text-secondary); margin-bottom:22px;}
+
+.toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); opacity:0; padding:13px 22px; border-radius:12px; font-size:13.5px; z-index:1200; transition:all .35s var(--ease); pointer-events:none; display:flex; align-items:center; gap:8px; color:var(--text-primary);}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+.badge-verified{display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:var(--gold-light); background:rgba(212,175,106,0.12); padding:4px 9px 4px 6px; border-radius:20px; border:1px solid rgba(212,175,106,0.35);}
+
+@media(max-width:980px){
+  .dash-shell{grid-template-columns:1fr;}
+  .dash-side{display:flex; overflow-x:auto; gap:6px; padding:14px;}
+  .dwho{display:none;}
+  .metric-grid{grid-template-columns:repeat(2,1fr);}
+  .two-col{grid-template-columns:1fr;}
+  .fav-grid{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  .dash-main{padding:24px 18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="orb-field"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="url(#lg1)" stroke-width="1.2" opacity="0.5"/>
+        <path d="M20 8v24M13 13h14M13 13l-4.2 8.2a4.2 4.2 0 008.4 0L13 13zM27 13l-4.2 8.2a4.2 4.2 0 008.4 0L27 13zM15 32h10" stroke="url(#lg2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#EBD9AC"/><stop offset="1" stop-color="#A67F3E"/></linearGradient>
+        <linearGradient id="lg2" x1="8" y1="8" x2="32" y2="32"><stop stop-color="#EBD9AC"/><stop offset="1" stop-color="#A67F3E"/></linearGradient></defs>
+      </svg>
+      LegalConnect <span style="color:var(--text-secondary); font-weight:500; font-size:13px; margin-left:2px;">Client</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="topbar-name" style="font-size:13px; color:var(--text-secondary); margin-right:4px;"></span>
+      <button class="btn btn-ghost btn-sm" onclick="app.openBooking()">+ Book consultation</button>
+      <button class="btn btn-ghost btn-sm" onclick="app.toast('Logged out')">Log out</button>
+    </div>
+  </div>
+</div>
+
+<div class="dash-shell">
+  <aside class="dash-side">
+    <div class="dwho"><div class="dname" id="side-name"></div><div class="drole">Client account</div></div>
+    <button class="dnav-item active" data-section="dashboard"><span class="di">▤</span> Dashboard</button>
+    <button class="dnav-item" data-section="appointments"><span class="di">☰</span> Appointments</button>
+    <button class="dnav-item" data-section="favorites"><span class="di">♡</span> Favorite lawyers</button>
+    <button class="dnav-item" data-section="documents"><span class="di">⎙</span> Documents</button>
+    <button class="dnav-item" data-section="payments"><span class="di">🗲</span> Payments</button>
+    <button class="dnav-item" data-section="reviews"><span class="di">✎</span> Reviews</button>
+    <button class="dnav-item" data-section="profile"><span class="di">☺</span> Profile</button>
+  </aside>
+
+  <main class="dash-main">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard">
+      <div class="dash-head">
+        <div><h2 id="welcome-head">Welcome back</h2><p id="welcome-sub"></p></div>
+        <button class="btn btn-primary" onclick="app.openBooking()">+ Book new consultation</button>
+      </div>
+      <div class="metric-grid" id="metric-grid"></div>
+      <div class="panel glass">
+        <div class="panel-head"><h4>Upcoming appointments</h4><a href="#" onclick="app.goto('appointments'); return false;" style="font-size:13px; color:var(--gold-light); font-weight:600;">View all</a></div>
+        <div id="dash-upcoming-table"></div>
+      </div>
+      <div class="two-col">
+        <div class="panel glass">
+          <div class="panel-head"><h4>Favorite lawyers</h4></div>
+          <div class="favlist" id="dash-favlist"></div>
+        </div>
+        <div class="panel glass">
+          <div class="panel-head"><h4>Recent documents</h4></div>
+          <div class="favlist" id="dash-doclist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENTS -->
+    <section id="sec-appointments" style="display:none;">
+      <div class="dash-head">
+        <div><h2>Appointments</h2><p>All your consultations, past and upcoming.</p></div>
+        <button class="btn btn-primary" onclick="app.openBooking()">+ Book new consultation</button>
+      </div>
+      <div class="panel glass">
+        <div class="tabs-row" id="appt-tabs">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="Confirmed">Confirmed</button>
+          <button data-filter="Pending">Pending</button>
+          <button data-filter="Completed">Completed</button>
+          <button data-filter="Cancelled">Cancelled</button>
+        </div>
+        <div id="appt-table"></div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section id="sec-favorites" style="display:none;">
+      <div class="dash-head"><div><h2>Favorite lawyers</h2><p>Lawyers you've saved for quick booking.</p></div></div>
+      <div class="fav-grid" id="fav-grid"></div>
+    </section>
+
+    <!-- DOCUMENTS -->
+    <section id="sec-documents" style="display:none;">
+      <div class="dash-head">
+        <div><h2>Documents</h2><p>Files shared with your lawyers or uploaded for a case.</p></div>
+        <button class="btn btn-primary" onclick="app.uploadDoc()">+ Upload document</button>
+      </div>
+      <div class="panel glass"><div class="doc-row-list" id="doc-full-list"></div></div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="sec-payments" style="display:none;">
+      <div class="dash-head"><div><h2>Payments</h2><p>Invoices and payment history for your consultations.</p></div></div>
+      <div class="metric-grid" style="grid-template-columns:repeat(3,1fr);" id="pay-metrics"></div>
+      <div class="panel glass"><div id="pay-table"></div></div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="sec-reviews" style="display:none;">
+      <div class="dash-head"><div><h2>Reviews</h2><p>Reviews you've left, and consultations awaiting a review.</p></div></div>
+      <div class="panel glass" id="pending-review-panel" style="display:none;">
+        <div class="panel-head"><h4>Awaiting your review</h4></div>
+        <div class="favlist" id="pending-review-list"></div>
+      </div>
+      <div class="panel glass">
+        <div class="panel-head"><h4>Your reviews</h4></div>
+        <div class="favlist" id="given-review-list"></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="sec-profile" style="display:none;">
+      <div class="dash-head"><div><h2>Profile</h2><p>Manage your personal details.</p></div></div>
+      <div class="panel glass" style="max-width:480px;">
+        <div class="field"><label>Full name</label><input id="pf-name"></div>
+        <div class="field"><label>Email address</label><input id="pf-email" type="email"></div>
+        <div class="field"><label>Phone number</label><input id="pf-phone"></div>
+        <div class="field"><label>City</label><input id="pf-city"></div>
+        <button class="btn btn-primary" onclick="app.saveProfile()">Save changes</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="booking-modal">
+  <div class="modal-box glass-strong gold-edge">
+    <button class="modal-close" onclick="app.closeModal('booking-modal')">✕</button>
+    <h3>Book a consultation</h3>
+    <p class="sub">Choose a lawyer and a time that works for you.</p>
+    <div class="field">
+      <label>Lawyer</label>
+      <select id="bk-lawyer"></select>
+    </div>
+    <div class="field">
+      <label>Legal service</label>
+      <select id="bk-service"></select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Date</label><input type="date" id="bk-date"></div>
+      <div class="field"><label>Time</label><input type="time" id="bk-time"></div>
+    </div>
+    <div class="field">
+      <label>Consultation type</label>
+      <select id="bk-type"><option>Video</option><option>Audio</option><option>Chat</option><option>In-person</option></select>
+    </div>
+    <div class="field"><label>Briefly describe your matter</label><input id="bk-desc" placeholder="e.g. Reviewing a vendor NDA"></div>
+    <button class="btn btn-primary btn-block" onclick="app.confirmBooking()">Confirm &amp; pay</button>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="review-modal">
+  <div class="modal-box glass-strong gold-edge">
+    <button class="modal-close" onclick="app.closeModal('review-modal')">✕</button>
+    <h3>Leave a review</h3>
+    <p class="sub" id="review-modal-sub"></p>
+    <div class="field">
+      <label>Rating</label>
+      <div class="star-picker" id="star-picker">
+        <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+      </div>
+    </div>
+    <div class="field"><label>Your review</label><textarea id="review-text" placeholder="How was your consultation?"></textarea></div>
+    <button class="btn btn-primary btn-block" onclick="app.submitReview()">Submit review</button>
+  </div>
+</div>
+
+<div class="toast glass-strong" id="toast"></div>
+
+<script>
+/* ============================================================
+   LegalConnect — Client Dashboard (fully self-contained)
+   All state lives in memory for this session and drives the UI.
+   ============================================================ */
+const LAWYER_DIRECTORY = [
+  {name:'Arvind Deshmukh', avatar:'AD', spec:'Corporate Law', city:'Mumbai', services:[{name:'Company incorporation review', fee:2500},{name:'Contract drafting', fee:3500},{name:'Compliance consultation', fee:2000},{name:'Dispute strategy session', fee:4000}]},
+  {name:'Radhika Kulkarni', avatar:'RK', spec:'Family Law', city:'Pune', services:[{name:'Custody consultation', fee:1200},{name:'Divorce filing guidance', fee:1800},{name:'Maintenance claim review', fee:1500}]},
+  {name:'Sana Patel', avatar:'SP', spec:'Cyber Law', city:'Remote', services:[{name:'Data breach advisory', fee:1800},{name:'Online fraud complaint', fee:1500},{name:'IT Act compliance review', fee:2200}]},
+  {name:'Vikram Joshi', avatar:'VJ', spec:'Criminal Law', city:'Delhi', services:[{name:'Bail application', fee:3000},{name:'FIR response strategy', fee:2500}]},
+  {name:'Meenal Naik', avatar:'MN', spec:'Property Law', city:'Bengaluru', services:[{name:'Title verification', fee:2000},{name:'Sale deed review', fee:2400}]},
+];
+
+let state = {
+  client:{name:'Neha Mhatre', email:'neha.mhatre@email.com', phone:'+91 98220 11122', city:'Pune'},
+  nextApptId:5,
+  nextDocId:4,
+  appointments:[
+    {id:1, lawyer:'Arvind Deshmukh', avatar:'AD', service:'Contract drafting', date:'2026-08-10', time:'14:30', type:'Video', status:'Confirmed', fee:3500, reviewed:false},
+    {id:2, lawyer:'Radhika Kulkarni', avatar:'RK', service:'Custody consultation', date:'2026-08-13', time:'11:00', type:'Chat', status:'Pending', fee:1200, reviewed:false},
+    {id:3, lawyer:'Sana Patel', avatar:'SP', service:'Data breach advisory', date:'2026-07-10', time:'16:00', type:'Audio', status:'Completed', fee:1800, reviewed:false},
+    {id:4, lawyer:'Arvind Deshmukh', avatar:'AD', service:'Company incorporation review', date:'2026-06-02', time:'10:00', type:'Video', status:'Completed', fee:2500, reviewed:true},
+  ],
+  favorites:[
+    {name:'Arvind Deshmukh', avatar:'AD', spec:'Corporate Law', city:'Mumbai'},
+    {name:'Radhika Kulkarni', avatar:'RK', spec:'Family Law', city:'Pune'},
+    {name:'Sana Patel', avatar:'SP', spec:'Cyber Law', city:'Remote'},
+  ],
+  documents:[
+    {id:1, name:'Vendor_NDA_v2.pdf', date:'3 days ago'},
+    {id:2, name:'Custody_notes.pdf', date:'6 days ago'},
+    {id:3, name:'Invoice_LC0231.pdf', date:'10 Jul 2026'},
+  ],
+  reviews:[
+    {lawyer:'Arvind Deshmukh', avatar:'AD', rating:5, text:'Clear, direct advice on our incorporation paperwork. Responded within the hour.', date:'1 month ago'}
+  ],
+  apptFilter:'all',
+};
+
+const $ = (id)=>document.getElementById(id);
+let toastTimer;
+
+const app = {
+
+  init(){
+    $('side-name').textContent = state.client.name;
+    $('topbar-name').textContent = state.client.name;
+    document.querySelectorAll('.dnav-item').forEach(b=>b.addEventListener('click', ()=>app.goto(b.dataset.section)));
+    document.querySelectorAll('#appt-tabs button').forEach(b=>b.addEventListener('click', ()=>{
+      document.querySelectorAll('#appt-tabs button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      state.apptFilter = b.dataset.filter;
+      app.renderAppointments();
+    }));
+    document.querySelectorAll('#star-picker span').forEach(s=>s.addEventListener('click', ()=>{
+      const v = +s.dataset.v;
+      document.querySelectorAll('#star-picker span').forEach(x=>x.classList.toggle('on', +x.dataset.v<=v));
+      $('star-picker').dataset.value = v;
+    }));
+    this.populateBookingLawyers();
+    this.renderAll();
+  },
+
+  goto(section){
+    document.querySelectorAll('.dash-side .dnav-item').forEach(b=>b.classList.toggle('active', b.dataset.section===section));
+    ['dashboard','appointments','favorites','documents','payments','reviews','profile'].forEach(s=>{
+      $('sec-'+s).style.display = (s===section) ? 'block' : 'none';
+    });
+    if(section==='profile') this.fillProfileForm();
+    window.scrollTo({top:0, behavior:'smooth'});
+  },
+
+  renderAll(){
+    this.renderMetrics();
+    this.renderDashboardUpcoming();
+    this.renderDashFavAndDocs();
+    this.renderAppointments();
+    this.renderFavorites();
+    this.renderDocuments();
+    this.renderPayments();
+    this.renderReviews();
+  },
+
+  // ---------- Dashboard ----------
+  renderMetrics(){
+    const upcoming = state.appointments.filter(a=>a.status==='Confirmed'||a.status==='Pending').length;
+    const completed = state.appointments.filter(a=>a.status==='Completed').length;
+    const totalSpent = state.appointments.filter(a=>a.status==='Confirmed'||a.status==='Completed').reduce((s,a)=>s+a.fee,0);
+    const favCount = state.favorites.length;
+    const next = state.appointments.filter(a=>a.status==='Confirmed').sort((a,b)=>a.date.localeCompare(b.date))[0];
+    $('welcome-head').textContent = 'Welcome back, ' + state.client.name.split(' ')[0];
+    $('welcome-sub').textContent = upcoming ? `You have ${upcoming} upcoming consultation${upcoming!==1?'s':''}.` : 'You have no upcoming consultations.';
+    $('metric-grid').innerHTML = `
+      <div class="metric-card glass"><div class="metric-label">Upcoming</div><div class="metric-value">${upcoming}</div><div class="metric-delta muted">${next ? 'Next: '+app.fmtDate(next.date)+', '+app.fmtTime(next.time) : 'Nothing scheduled'}</div></div>
+      <div class="metric-card glass"><div class="metric-label">Completed</div><div class="metric-value">${completed}</div><div class="metric-delta muted">All time</div></div>
+      <div class="metric-card glass"><div class="metric-label">Total spent</div><div class="metric-value mono" style="font-size:22px;">₹${totalSpent.toLocaleString('en-IN')}</div><div class="metric-delta muted">Across ${state.appointments.filter(a=>a.status!=='Cancelled').length} bookings</div></div>
+      <div class="metric-card glass"><div class="metric-label">Favorite lawyers</div><div class="metric-value">${favCount}</div><div class="metric-delta muted">Saved for later</div></div>
+    `;
+  },
+
+  renderDashboardUpcoming(){
+    const rows = state.appointments.filter(a=>a.status==='Confirmed'||a.status==='Pending').sort((a,b)=>a.date.localeCompare(b.date));
+    $('dash-upcoming-table').innerHTML = rows.length ? `
+      <table class="dtable"><thead><tr><th>Lawyer</th><th>Service</th><th>Date &amp; time</th><th>Type</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows.map(a=>app.apptRow(a)).join('')}</tbody></table>
+    ` : `<div class="empty-state"><div class="ei">☰</div>No upcoming appointments yet.</div>`;
+  },
+
+  renderDashFavAndDocs(){
+    $('dash-favlist').innerHTML = state.favorites.slice(0,3).map(f=>`
+      <div class="fav-row"><div class="tavatar">${f.avatar}</div><div style="flex:1;"><div class="fname">${f.name}</div><div class="fspec">${f.spec} · ${f.city}</div></div><button class="btn btn-ghost btn-sm" onclick="app.openBooking('${f.name}')">Book</button></div>
+    `).join('') || `<div class="empty-state">No favorites yet.</div>`;
+    $('dash-doclist').innerHTML = state.documents.slice(0,3).map(d=>`
+      <div class="fav-row"><div class="tavatar">📄</div><div style="flex:1;"><div class="fname">${d.name}</div><div class="fspec">Uploaded ${d.date}</div></div></div>
+    `).join('') || `<div class="empty-state">No documents yet.</div>`;
+  },
+
+  // ---------- Appointments ----------
+  apptRow(a){
+    const pillClass = {Confirmed:'pill-green', Pending:'pill-amber', Completed:'pill-gray', Cancelled:'pill-red'}[a.status];
+    let actions = '';
+    if(a.status==='Confirmed' || a.status==='Pending'){
+      actions = `<button class="icon-btn" title="Reschedule" onclick="app.reschedule(${a.id})">↻</button><button class="icon-btn" title="Cancel" onclick="app.cancelAppt(${a.id})">✕</button>`;
+    } else if(a.status==='Completed' && !a.reviewed){
+      actions = `<button class="icon-btn" title="Leave a review" onclick="app.openReview(${a.id})">★</button>`;
+    } else if(a.status==='Completed' && a.reviewed){
+      actions = `<span style="font-size:11px; color:var(--text-muted);">Reviewed</span>`;
+    }
+    return `<tr><td><div class="tname"><div class="tavatar">${a.avatar}</div>${a.lawyer}</div></td><td>${a.service}</td><td>${app.fmtDate(a.date)}, ${app.fmtTime(a.time)}</td><td>${a.type}</td><td><span class="pill ${pillClass}">${a.status}</span></td><td class="row-actions">${actions}</td></tr>`;
+  },
+
+  renderAppointments(){
+    let rows = state.appointments.slice().sort((a,b)=>b.date.localeCompare(a.date));
+    if(state.apptFilter!=='all') rows = rows.filter(a=>a.status===state.apptFilter);
+    $('appt-table').innerHTML = rows.length ? `
+      <table class="dtable"><thead><tr><th>Lawyer</th><th>Service</th><th>Date &amp; time</th><th>Type</th><th>Status</th><th></th></tr></thead>
+      <tbody>${rows.map(a=>app.apptRow(a)).join('')}</tbody></table>
+    ` : `<div class="empty-state"><div class="ei">☰</div>No appointments in this filter.</div>`;
+  },
+
+  reschedule(id){
+    const a = state.appointments.find(x=>x.id===id); if(!a) return;
+    const newDate = prompt('New date (YYYY-MM-DD):', a.date);
+    if(!newDate) return;
+    const newTime = prompt('New time (HH:MM, 24h):', a.time);
+    if(!newTime) return;
+    a.date = newDate; a.time = newTime; a.status = 'Pending';
+    app.renderAll();
+    app.toast('Appointment rescheduled — awaiting confirmation');
+  },
+
+  cancelAppt(id){
+    const a = state.appointments.find(x=>x.id===id); if(!a) return;
+    if(!confirm(`Cancel your appointment with ${a.lawyer}?`)) return;
+    a.status = 'Cancelled';
+    app.renderAll();
+    app.toast('Appointment cancelled');
+  },
+
+  // ---------- Favorites ----------
+  renderFavorites(){
+    $('fav-grid').innerHTML = state.favorites.length ? state.favorites.map(f=>`
+      <div class="fav-card glass">
+        <div class="fav-card-top"><div class="fav-avatar">${f.avatar}</div><div><div class="fname" style="font-size:15px;">${f.name}</div><div class="fspec">${f.spec} · ${f.city}</div></div></div>
+        <div class="fav-card-actions">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="app.openBooking('${f.name}')">Book</button>
+          <button class="btn btn-ghost btn-sm" onclick="app.removeFavorite('${f.name}')">Remove</button>
+        </div>
+      </div>
+    `).join('') : `<div class="empty-state" style="grid-column:1/-1;"><div class="ei">♡</div>You haven't saved any lawyers yet.</div>`;
+  },
+
+  removeFavorite(name){
+    if(!confirm(`Remove ${name} from favorites?`)) return;
+    state.favorites = state.favorites.filter(f=>f.name!==name);
+    app.renderAll();
+    app.toast('Removed from favorites');
+  },
+
+  // ---------- Documents ----------
+  renderDocuments(){
+    $('doc-full-list').innerHTML = state.documents.length ? state.documents.map(d=>`
+      <div class="fav-row"><div class="tavatar">📄</div><div style="flex:1;"><div class="fname">${d.name}</div><div class="fspec">Uploaded ${d.date}</div></div>
+      <button class="icon-btn" title="Download" onclick="app.toast('Downloading ${d.name}')">⭳</button>
+      <button class="icon-btn" title="Delete" onclick="app.deleteDoc(${d.id})">✕</button></div>
+    `).join('') : `<div class="empty-state"><div class="ei">⎙</div>No documents uploaded yet.</div>`;
+  },
+
+  uploadDoc(){
+    const name = prompt('File name to upload (e.g. Rental_Agreement.pdf):');
+    if(!name) return;
+    state.documents.unshift({id: state.nextDocId++, name, date:'Just now'});
+    app.renderAll();
+    app.toast('Document uploaded');
+  },
+
+  deleteDoc(id){
+    if(!confirm('Delete this document?')) return;
+    state.documents = state.documents.filter(d=>d.id!==id);
+    app.renderAll();
+    app.toast('Document deleted');
+  },
+
+  // ---------- Payments ----------
+  renderPayments(){
+    const paid = state.appointments.filter(a=>a.status==='Confirmed'||a.status==='Completed');
+    const total = paid.reduce((s,a)=>s+a.fee,0);
+    const pending = state.appointments.filter(a=>a.status==='Pending').reduce((s,a)=>s+a.fee,0);
+    $('pay-metrics').innerHTML = `
+      <div class="metric-card glass"><div class="metric-label">Total paid</div><div class="metric-value mono" style="font-size:22px;">₹${total.toLocaleString('en-IN')}</div><div class="metric-delta muted">Across ${paid.length} bookings</div></div>
+      <div class="metric-card glass"><div class="metric-label">Pending payment</div><div class="metric-value mono" style="font-size:22px;">₹${pending.toLocaleString('en-IN')}</div><div class="metric-delta muted">Awaiting confirmation</div></div>
+      <div class="metric-card glass"><div class="metric-label">Invoices</div><div class="metric-value">${paid.length}</div><div class="metric-delta muted">Available to download</div></div>
+    `;
+    $('pay-table').innerHTML = paid.length ? `
+      <table class="dtable"><thead><tr><th>Invoice</th><th>Lawyer</th><th>Amount</th><th>Date</th><th>Status</th><th></th></tr></thead>
+      <tbody>${paid.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(a=>`
+        <tr><td class="mono">LC${String(a.id).padStart(4,'0')}</td><td>${a.lawyer}</td><td class="mono">₹${a.fee.toLocaleString('en-IN')}</td><td>${app.fmtDate(a.date)}</td><td><span class="pill ${a.status==='Completed'?'pill-gray':'pill-green'}">${a.status==='Completed'?'Paid':'Confirmed'}</span></td><td><button class="icon-btn" onclick="app.toast('Invoice downloaded')">⭳</button></td></tr>
+      `).join('')}</tbody></table>
+    ` : `<div class="empty-state"><div class="ei">🗲</div>No payments yet.</div>`;
+  },
+
+  // ---------- Reviews ----------
+  renderReviews(){
+    const pending = state.appointments.filter(a=>a.status==='Completed' && !a.reviewed);
+    $('pending-review-panel').style.display = pending.length ? 'block' : 'none';
+    $('pending-review-list').innerHTML = pending.map(a=>`
+      <div class="fav-row"><div class="tavatar">${a.avatar}</div><div style="flex:1;"><div class="fname">${a.lawyer}</div><div class="fspec">${a.service} · ${app.fmtDate(a.date)}</div></div><button class="btn btn-primary btn-sm" onclick="app.openReview(${a.id})">Leave a review</button></div>
+    `).join('');
+    $('given-review-list').innerHTML = state.reviews.length ? state.reviews.map(r=>`
+      <div class="fav-row" style="align-items:flex-start;"><div class="tavatar">${r.avatar}</div><div style="flex:1;"><div class="fname">${r.lawyer} <span style="color:var(--gold-light); font-weight:600;">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div><div class="fspec" style="margin-top:4px; color:var(--text-secondary);">${r.text}</div><div class="fspec" style="margin-top:4px;">${r.date}</div></div></div>
+    `).join('') : `<div class="empty-state"><div class="ei">✎</div>You haven't left any reviews yet.</div>`;
+  },
+
+  openReview(apptId){
+    const a = state.appointments.find(x=>x.id===apptId); if(!a) return;
+    this._reviewApptId = apptId;
+    $('review-modal-sub').textContent = `Reviewing your consultation with ${a.lawyer}`;
+    $('review-text').value = '';
+    document.querySelectorAll('#star-picker span').forEach(s=>s.classList.remove('on'));
+    $('star-picker').dataset.value = 0;
+    $('review-modal').classList.add('active');
+  },
+
+  submitReview(){
+    const rating = +($('star-picker').dataset.value || 0);
+    const text = $('review-text').value.trim();
+    if(!rating){ app.toast('Please choose a star rating'); return; }
+    if(!text){ app.toast('Please write a short review'); return; }
+    const a = state.appointments.find(x=>x.id===this._reviewApptId); if(!a) return;
+    state.reviews.unshift({lawyer:a.lawyer, avatar:a.avatar, rating, text, date:'Just now'});
+    a.reviewed = true;
+    app.closeModal('review-modal');
+    app.renderAll();
+    app.toast('Review submitted — thank you!');
+  },
+
+  // ---------- Profile ----------
+  fillProfileForm(){
+    $('pf-name').value = state.client.name;
+    $('pf-email').value = state.client.email;
+    $('pf-phone').value = state.client.phone;
+    $('pf-city').value = state.client.city;
+  },
+
+  saveProfile(){
+    state.client.name = $('pf-name').value.trim() || state.client.name;
+    state.client.email = $('pf-email').value.trim();
+    state.client.phone = $('pf-phone').value.trim();
+    state.client.city = $('pf-city').value.trim();
+    $('side-name').textContent = state.client.name;
+    $('topbar-name').textContent = state.client.name;
+    app.renderMetrics();
+    app.toast('Profile updated');
+  },
+
+  // ---------- Booking ----------
+  populateBookingLawyers(){
+    $('bk-lawyer').innerHTML = LAWYER_DIRECTORY.map(l=>`<option value="${l.name}">${l.name} — ${l.spec} · ${l.city}</option>`).join('');
+    $('bk-lawyer').addEventListener('change', app.populateBookingServices);
+    app.populateBookingServices();
+  },
+
+  populateBookingServices(){
+    const l = LAWYER_DIRECTORY.find(x=>x.name===$('bk-lawyer').value) || LAWYER_DIRECTORY[0];
+    $('bk-service').innerHTML = l.services.map(s=>`<option value="${s.name}" data-fee="${s.fee}">${s.name} — ₹${s.fee.toLocaleString('en-IN')}</option>`).join('');
+  },
+
+  openBooking(lawyerName){
+    if(lawyerName){ $('bk-lawyer').value = lawyerName; app.populateBookingServices(); }
+    $('bk-date').value = '';
+    $('bk-time').value = '';
+    $('bk-desc').value = '';
+    $('booking-modal').classList.add('active');
+  },
+
+  confirmBooking(){
+    const lawyerName = $('bk-lawyer').value;
+    const lawyer = LAWYER_DIRECTORY.find(l=>l.name===lawyerName);
+    const serviceOpt = $('bk-service').selectedOptions[0];
+    const date = $('bk-date').value;
+    const time = $('bk-time').value;
+    if(!date || !time){ app.toast('Please pick a date and time'); return; }
+    state.appointments.unshift({
+      id: state.nextApptId++,
+      lawyer: lawyerName, avatar: lawyer.avatar,
+      service: serviceOpt.value, fee: +serviceOpt.dataset.fee,
+      date, time, type: $('bk-type').value, status:'Pending', reviewed:false
+    });
+    app.closeModal('booking-modal');
+    app.renderAll();
+    app.toast('Consultation requested — awaiting confirmation');
+  },
+
+  // ---------- Utils ----------
+  closeModal(id){ $(id).classList.remove('active'); },
+  fmtDate(d){ if(!d) return ''; const dt = new Date(d+'T00:00:00'); return dt.toLocaleDateString('en-IN',{day:'numeric', month:'short', year:'numeric'}); },
+  fmtTime(t){ if(!t) return ''; const [h,m] = t.split(':').map(Number); const ap = h>=12?'PM':'AM'; const hh = ((h+11)%12)+1; return `${hh}:${String(m).padStart(2,'0')} ${ap}`; },
+  toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); },
+};
+
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click', e=>{ if(e.target===m) m.classList.remove('active'); }));
+
+app.init();
+</script>
+</body>
+</html>

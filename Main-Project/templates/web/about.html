@@ -1,0 +1,164 @@
+{%include 'web/header.html' %}
+
+<div class="view active" id="view-about">
+
+  <section class="about-hero">
+    <div class="hero-cursor-glow" id="about-glow"></div>
+    <div class="container">
+      <div class="eyebrow">Bar council verified · Since 2024</div>
+      <h1>Built so that <span class="gradient-text">every citizen</span> can reach a lawyer they can trust.</h1>
+      <p class="lead">LegalConnect started with a simple frustration — finding a verified lawyer in India took weeks of asking around. We built a marketplace where every advocate is checked against their Bar Council registration before they ever see a client, so trust isn't something you have to research yourself.</p>
+      <div style="display:flex; gap:14px; justify-content:center; margin-top:28px;">
+        <button class="btn btn-brass" onclick="switchView('browse')">Browse verified lawyers →</button>
+        <button class="btn btn-ghost" onclick="openAuth('register')">Join as a lawyer</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band">
+    <div class="container">
+      <div class="stats-grid">
+        <div><div class="stat-num" data-count="{{datayr.yr_es}}">0</div><div class="stat-label">Year founded</div></div>
+        <div><div class="stat-num" data-count="{{datayr.no_city}}">0</div><div class="stat-label">Cities covered</div></div>
+        <div><div class="stat-num" data-count="{{datayr.no_law}}">0</div><div class="stat-label">Verified lawyers</div></div>
+        <div><div class="stat-num" data-count="{{datayr.no_clst}}">0</div><div class="stat-label">% client satisfaction</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="two-col" style="align-items:start;">
+        <div class="reveal">
+          <div class="eyebrow">Our story</div>
+          <h2 style="font-size:32px; margin:10px 0 16px; color:var(--text-primary);">From one frustrating search to a Bar-verified marketplace.</h2>
+          <p style="color:var(--text-secondary); font-size:15px; line-height:1.75; margin-bottom:16px;">Our founders spent three weeks trying to find a property lawyer for a family dispute — cold calls, referrals that didn't check out, and no way to confirm a Bar registration before paying a consultation fee. LegalConnect exists so nobody else has to do that.</p>
+          <p style="color:var(--text-secondary); font-size:15px; line-height:1.75;">Today we work with advocates across 17 legal specializations, from first-time consumer complaints to complex corporate mandates, all verified before they're allowed to list.</p>
+        </div>
+        <div class="timeline reveal">
+          <div class="tl-item">
+            <div class="tl-year">2024</div>
+            <h5>LegalConnect launches in Mumbai &amp; Pune</h5>
+            <p>Started with 120 Bar-verified advocates across family, property, and criminal law.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2025</div>
+            <h5>Pan-India expansion</h5>
+            <p>Crossed 2,000 verified lawyers and 48 cities, and added secure escrow payments for every booking.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2026</div>
+            <h5>Legal library &amp; remote consultations</h5>
+            <p>Launched the free legal library and video/audio consultations so location stopped being a barrier.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">What we stand for</div>
+        <h2>Our values</h2>
+        <p>The principles every feature, policy, and verification check is built around.</p>
+      </div>
+      <div class="cat-grid reveal">
+        <div class="value-card glass">
+          <div class="cat-icon">✓</div>
+          <h4>Verification first</h4>
+          <p>No lawyer is listed until their Bar Council registration is independently checked.</p>
+        </div>
+        <div class="value-card glass">
+          <div class="cat-icon">⚖</div>
+          <h4>Equal access</h4>
+          <p>Fee ranges are shown upfront, and consultations are available online for every city.</p>
+        </div>
+        <div class="value-card glass">
+          <div class="cat-icon">🔒</div>
+          <h4>Privacy by default</h4>
+          <p>Case details and documents are encrypted and only ever shared with your chosen lawyer.</p>
+        </div>
+        <div class="value-card glass">
+          <div class="cat-icon">🤝</div>
+          <h4>Accountability</h4>
+          <p>Every consultation is reviewed, and complaints are tracked until they're resolved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Leadership</div>
+        <h2>The team behind LegalConnect</h2>
+        <p>A small team of lawyers, engineers, and operators who've dealt with the problem firsthand.</p>
+      </div>
+
+
+      <div class="team-grid reveal">
+      {% for i in datat %}
+
+        <div class="team-card glass">
+          <div class="lc-avatar">MD</div>
+          <div class="lc-name">{{i.t_name}}</div>
+          <div class="team-role">{{i.t_pos}} &amp; Developer</div>
+          <p class="team-bio">{{i.t_desc}}</p>
+          <div class="lc-tags"><span class="lc-tag">{{i.t_degree}}</span><span class="lc-tag">{{i.t_locat}}</span></div>
+        </div>
+
+      {% endfor %}
+
+        <div class="team-card glass">
+          <div class="lc-avatar">KS</div>
+          <div class="lc-name">Karan Sethi</div>
+          <div class="team-role">Co-founder &amp; CTO</div>
+          <p class="team-bio">Leads engineering and the Bar Council verification pipeline that checks every advocate before listing.</p>
+          <div class="lc-tags"><span class="lc-tag">Engineering</span><span class="lc-tag">Bengaluru</span></div>
+        </div>
+        <div class="team-card glass">
+          <div class="lc-avatar">AR</div>
+          <div class="lc-name">Adv. Ayesha Rahman</div>
+          <div class="team-role">Head of Legal Standards</div>
+          <p class="team-bio">Oversees advocate onboarding, verification standards, and the free legal library content.</p>
+          <div class="lc-tags"><span class="lc-tag">Family Law</span><span class="lc-tag">Delhi</span></div>
+        </div>
+        <div class="team-card glass">
+          <div class="lc-avatar">TV</div>
+          <div class="lc-name">Tarun Verma</div>
+          <div class="team-role">Head of Operations</div>
+          <p class="team-bio">Runs client support, complaint resolution, and the lawyer approval queue day to day.</p>
+          <div class="lc-tags"><span class="lc-tag">Operations</span><span class="lc-tag">Pune</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-spotlight" style="padding-top:20px;">
+    <div class="container">
+      <div class="quote-spotlight-inner" style="min-height:auto;">
+        <div class="spot-quote active" style="position:relative; opacity:1; transform:none;">
+          <p>"We don't think trust in a lawyer should depend on who you happen to know. It should depend on a verification anyone can check."</p>
+          <span>Nisha Mehta, Co-founder &amp; CEO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-cta">
+    <div class="container">
+      <div class="about-cta-box glass-strong gold-edge">
+        <h2>Ready to talk to a verified lawyer?</h2>
+        <p>Book a consultation in minutes, or join LegalConnect as a Bar-verified advocate.</p>
+        <div style="display:flex; gap:14px; justify-content:center;">
+          <button class="btn btn-primary" onclick="switchView('browse')">Browse verified lawyers</button>
+          <button class="btn btn-ghost" onclick="openAuth('register')">Register as a lawyer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+{%include 'web/footer.html' %}

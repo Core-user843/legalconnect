@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join LegalConnect</title>
+  <style>
+    :root{--navy:#071225;--gold:#d4af6a;--muted:#9fb0cc;--line:#22324f}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:32px 16px;background:radial-gradient(circle at 10% 0,#1b2c52,var(--navy) 42%);color:#eef1f8;font:15px Arial,sans-serif}
+    .card{width:min(720px,100%);margin:auto;padding:34px;border:1px solid var(--line);border-radius:18px;background:rgba(12,28,57,.94);box-shadow:0 20px 70px #0008}
+    h1{font:500 32px Georgia,serif;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}.brand{color:var(--gold);font-weight:bold;letter-spacing:.04em;margin-bottom:24px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.full{grid-column:1/-1}label{display:block;margin:14px 0 6px;font-weight:bold;font-size:13px}
+    input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#091a35;color:#fff;font:inherit}textarea{min-height:90px}
+    button,.button{display:inline-block;padding:12px 16px;border:0;border-radius:8px;background:linear-gradient(135deg,#ebd9ac,#a67f3e);color:#241b08;font-weight:bold;text-align:center;text-decoration:none;cursor:pointer;margin-top:22px}
+    .message{padding:10px 12px;border-radius:8px;background:#3b2e16;color:#f1d895;margin:8px 0}.errorlist{color:#ffad9e;padding-left:20px;font-size:13px;margin:4px 0}
+    .hint{color:var(--muted);font-size:12px;margin-top:5px}.links{float:right;margin-top:34px;color:var(--muted)}.links a{color:var(--gold)}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.links{float:none;margin-top:20px}}
+  </style>
+</head>
+<body><main class="card">
+  <div class="brand">⚖ LEGALCONNECT</div><h1>Create your account</h1><p class="sub">Clients can book immediately. Lawyer applications are reviewed before access is granted.</p>
+  {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+  <form method="post">{% csrf_token %}
+    <div class="grid">
+      {% for field in form %}
+        <div class="{% if field.name == 'bio' %}full{% endif %}">
+          {{ field.label_tag }}{{ field }}{% if field.errors %}{{ field.errors }}{% endif %}
+          {% if field.name == 'bar_council_number' %}<div class="hint">Required for lawyer applications.</div>{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <button type="submit">Create account</button>
+    <div class="links">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></div>
+  </form>
+</main>
+<script>
+  const role=document.getElementById('id_role');
+  function toggleLawyerFields(){
+    const lawyer=role && role.value==='lawyer';
+    ['id_bar_council_number','id_specialization','id_experience_years','id_bio'].forEach(id=>{
+      const input=document.getElementById(id); if(input) input.closest('div').style.display=lawyer?'block':'none';
+    });
+  }
+  if(role){role.addEventListener('change',toggleLawyerFields);toggleLawyerFields();}
+</script>
+</body></html>

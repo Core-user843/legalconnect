@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "../../.."
+		},
+		{
+			"name": "lawyer-market",
+			"path": "../../../../lawyer-market"
+		}
+	],
+	"settings": {}
+}
